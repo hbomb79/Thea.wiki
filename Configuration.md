@@ -9,7 +9,7 @@ Thea has reasonable defaults for most of it's configuration. If you're sticking 
  - `OMDB_API_KEY`: [Generate one here](https://www.omdbapi.com/apikey.aspx)
  - `FORMAT_IMPORT_PATH`: Absolute path to where Thea should look for your files
  - `FORMAT_DEFAULT_OUTPUT_DIR`: The default output directory for your transcoded media
- - `DB_USERNAME`: The username Thea will use when _creating your database_, and for subsequent connections. The value isn't important, but you must provide one.
+ - `DB_USERNAME`: The username Thea will use when _creating your database_, and for subsequent connections. The value isn't important, but you must provide one (although avoid using `postgres` as this is an existing user that Postgres creates automatically).
  - `DB_PASSWORD`: The password Thea will use when _creating your database_, and for subsequent connections. The value isn't important, but you must provide one.
 
 > See [Config Value Index](#config-value-index) for a list of all environment variables you can specify
