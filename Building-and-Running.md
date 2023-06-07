@@ -25,6 +25,10 @@ You'll be happy to hear that building Thea is super simple, so you're done with 
 1. CD in to the repository and run `go install`. This builds Thea, and places the executable in the location specified by the `GOBIN` environment variable (which will be `$GOPATH/bin` by default).
 1. You're now ready to launch Thea, and assuming you've correctly configured your system `PATH`, a `Thea` executable should be available. 
 
+You should see some logging printed to the screen, including pulling docker images (unless you have explicitly disabled all of the [[Docker services|Docker-Integration]]).
+
+You can run `Thea` with a customized logging level by providing the [[`THEA_LOG_LEVEL` environment variable|Configuration#customizing-logging-level]].
+
 > If you're struggling with `go install` (e.g. the `Thea` executable cannot be found), you can fallback to using `go build` or `go run` instead.
 
 To **stop** Thea, simply use `CTRL+C` to start a coordinated shutdown. Ensure Thea has fully started up before using this though, as Thea doesn't listen for the `CTRL+C` signal until startup has completed (meaning premature usage will kill Thea, and leave it in an unclean state).
@@ -36,6 +40,8 @@ This one is really simple!
 1. CD in to the `website/` directory of your Thea clone
 1. Run `npm install` to grab all the dependencies you need
 1. Finally, run `npm run dev` to start the server
+
+This will launch a web server on `0.0.0.0:5000`. The HOST and PORT can be overriden using the `WS_HOST` and `WS_POST` environment variables.
 
 ## Next Steps...
 If you haven't already read [[Understanding Thea|Thea-Pipeline]], then I'd highly encourage doing so!
