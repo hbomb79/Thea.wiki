@@ -16,6 +16,8 @@ Thea uses Docker to create [[fully managed services|Docker-Integration]], mainly
 #### NodeJS
 In order to use the Svelte web UI, you'll need to manually build/run it using `npm`, so you'll need to install [grab Node.JS](https://nodejs.org/en/download).
 
+## Configuration
+Before you continue to building and running Thea, it's important that you've read and followed the instructions in [[Configuration|Configuration]]! Without doing so, Thea will fail to launch due to missing mandatory configuration.
 
 ## Building the Server
 You'll be happy to hear that building Thea is super simple, so you're done with the hard part. Simply:
