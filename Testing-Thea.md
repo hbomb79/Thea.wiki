@@ -1,3 +1,4 @@
+## Providing Dummy Data
 For testing, I find it most useful to just provide some 'dummy data' for Thea to chew on. Simply providing some plain text files named as if they were movies inside of the speicfic `import_path` will be enough to tricky Thea in to processing them... Of course you won't get very far, and Thea will throw a "Trouble" at you very quickly.
 
 **Some example names for your empty files**
