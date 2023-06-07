@@ -46,5 +46,6 @@ This will launch a web server on `0.0.0.0:5000`. The HOST and PORT can be overri
 
 ## Next Steps...
 - Learn about how Thea [[processes your items|Thea-Pipeline]]
+- Provide some [[dummy testing data|Testing-Thea]]
 - Discover how Thea [[communicates problems to it's users|Trouble-Management]]
 - Explore [[all the ways you can configure Thea|Configuration#reference-yaml-file]]
