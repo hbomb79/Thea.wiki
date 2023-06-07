@@ -1,5 +1,202 @@
-TODO
+Thea is a relatively complicated piece of software, and due to it's infancy, it's needs some manual configuration before it will run correctly. This page aims to cover all the configs that _can_ be set, as well as clearly define which of them you _must_ set.
 
-# Config YAML File
+In essence, Thea can be configured to customize:
+* Where to look for ingestable media
+* Your OMDB API key ([generate one here](https://www.omdbapi.com/apikey.aspx))
+* What format we want to output media to (this may be going away soon)
+* Where the ffmpeg & ffprobe commands are, and how often to poll for
+* What Docker services to spawn and manage, if any
+* The DB settings (more on that below)
 
-# Environment Variables
+Thea accepts configuration in two ways: A YAML file located in `$HOME/.config/thea/config.yaml`, and environment variables. For this wiki, a reference .YAML file is used to document the config options, including which are optional, and their corresponding environment variable.
+
+However, it's worth noting that Thea does **not require a YAML configuration file at all**, however you're free to use one for convenience.
+
+# Reference YAML File
+Each option is documented below, along with it's corresponding environment variable.
+You can change the config from it's default by either providing an alternative value in your YAML config file, or by setting the corresponding environment (which override any values in the YAML file).
+
+For each configuration marked `# Optional`, the value provided is the **default** that Thea will use if a value is not expressly provided.
+
+For each configuration marked `# REQUIRED`, a value MUST be provided - else Thea will refuse to start.
+
+Required configuration values can be provided using the YAML file, or the corresponding environment variable, it does not matter which, as long as they are provided somehow.
+
+> Don't worry, the next section will explain how to configure your installation, and all the values are documented towards the end of this page.
+
+```yaml
+#
+omdb_api_key: "mykey" # REQUIRED, see note above for generation.
+
+#
+config_dir: "$HOME/.config/thea/" # Optional
+
+#
+cache_dir: "$HOME/.cache/thea/" # Optional
+
+
+formatter:
+  #
+  import_path: "dir_to_ingest_from" # REQUIRED
+  #
+  default_output_dir: "dir_to_output_to" # REQUIRED
+
+  #
+  target_format: "mp4" # Optional
+  #
+  ffmpeg_binary: "/usr/bin/ffmpeg" # Optional
+  #
+  ffprobe_binary: "/usr/bin/ffprobe" # Optional
+  #
+  import_polling_delay: 3600 # Optional
+
+
+concurrency:
+  #
+  title_threads: 1 # Optional
+  #
+  omdb_threads: 1 # Optional
+  #
+  ffmpeg_threads: 1 # Optional
+
+
+database:
+  #
+  username: "foo" # REQUIRED
+  #
+  password: "bar" # REQUIRED
+
+  #
+  name: "THEA_DB" # Optional
+  #
+  host: "0.0.0.0" # Optional
+  #
+  port: "5432" # Optional
+
+docker_services:
+  #
+  enable_postgres: true # Optional
+  #
+  enable_pg_admin: false # Optional
+  #
+  enable_frontend: false # Optional
+```
+
+## How to Configure Your Installation
+Thea has reasonable defaults for most of the configuration specified above. If you're sticking to the standard installation, including allowing Thea to self-manage it's Postgres instance via the Docker Engine, you'll only need to specify a handful of the values:
+ - `OMDB_API_KEY`: [Generate one here](https://www.omdbapi.com/apikey.aspx)
+ - `FORMAT_IMPORT_PATH`: Absolute path to where Thea should look for your files
+ - `FORMAT_DEFAULT_OUTPUT_DIR`: The default output directory for your transcoded media
+ - `DB_USERNAME`: The username Thea will use when _creating your database_, and for subsequent connections. The value isn't important, but you must provide one.
+ - `DB_PASSWORD`: The password Thea will use when _creating your database_, and for subsequent connections. The value isn't important, but you must provide one.
+
+The above list is for the environment variables, but if you prefer, this YAML file can be filled out and saved to `$HOME/.config/thea/config.yaml` instead:
+
+```yaml
+omdb_api_key: "mykey"
+
+formatter:
+  import_path: "dir_to_ingest_from"
+  default_output_dir: "dir_to_output_to"
+
+database:
+  username: "foo"
+  password: "bar"
+```
+
+### Providing Your Own PostgreSQL
+If you want to use your own PostgreSQL instance - which is not recommended - then doing so is easy and the configuration instructions are essentially the same _except_:
+- Set the `SERVICES_ENABLE_POSTGRES` environment variable to `false`
+- Create a user for Thea to use in your DB, and set the `DB_USERNAME` and `DB_PASSWORD` environment variables accordingly
+- Provide override values for `DB_NAME`, `DB_HOST` and `DB_PORT` as requires
+
+If you've done the above correctly, Thea will successfully connect and authenticate with your database and promptly create/migrate the DB schema.
+
+> Much like the above, this section has opted to specify the environment variable names, but you can set all this using the associated keys in your YAML config.
+
+## Config Value Index
+Below is a brief documentation of each of the environment variables. You can of course set these via the YAML file by matching the environment variable name to the comment above the associated YAML field.
+
+***
+
+### Basic Configuration
+##### CONFIG_DIR - Default: `$HOME/.config/thea/`
+This path is relative to the users $HOME directory and is used by Thea to store any relevant configuration (mainly created profiles and targets). Files will be created in this directory and it's intended to be persistent storage.
+
+#### CACHE_DIR - Default: `$HOME/.cache/thea/`
+This path is relative to the users $HOME directory and is used by Thea to store cache information. This is not intended to be permanent and the program will gracefully handle data loss in this directory.
+
+#### OMBD_API_KEY - Default: **Required!**
+The OMDB API key to use when querying OMDB for information about a file being imported.
+
+#### HOST_ADDR - Default: `0.0.0.0`
+The address to host the data server on; this is used by clients (web front end, CLI, scripts) to access data from Thea via the provided HTTP endpoints and websocket commands.
+
+#### HOST_PORT - Default: `8080`
+The port to host the data server on; similar to "Host Address" above.
+
+#### FORMAT_IMPORT_PATH - Default: **Required!**
+The path to scrape for new files to import. This path is checked frequently (based on "Import Polling Frequency") for new files.
+
+#### FORMAT_DEFAULT_OUTPUT_DIR - Default: **Required!**
+This path is used by Thea if the [[profile|Transcoding-Profiles]] used to transcode a file has no output set, OR it's invalid. Additionally, targets can use this path to compose their own output paths - this value is considered to be the desired output directory and targets may (and should) use this path as the base of their composed output paths.
+
+#### FORMAT_TARGET_FORMAT - Default: `mp4`
+The default format to use when transcoding files via FFmpeg if the [[profile|Transcoding-Profiles]] does not specify
+
+#### FORMAT_FFMPEG_BINARY_PATH - Default: `/usr/bin/ffmpeg`
+The location to look for the FFmpeg executable binary.
+
+#### FORMAT_FFPROBE_BINARY_PATH - Default: `/usr/bin/ffprobe`
+The location to look for the FFprobe executable binary.
+
+#### FORMAT_IMPORT_POLLING_DELAY - Default: `3600`
+The amount of time (in seconds) between each poll of the import directory.
+
+***
+### Concurreny Configuration
+#### CONCURRENCY_TITLE_THREADS - Default: `1`
+The amount of go-threads assigned to processing the title information of newly found files. This is stage 2 of the pipeline.
+
+#### CONCURRENCY_OMDB_THREADS - Default: `1`
+The amount of workers assigned to querying OMDB for information. This is stage 3 of the pipeline.
+
+#### CONCURRENCY_FFMPEG_THREADS - Default: `8`
+The maximum amount of _system_ threads that can be used by FFmpeg execution. This thread count will be observed by Thea, and will not be exceeded when starting `ffmpeg` commands. This is managed automatically via the `-threads` flag to ffmpeg. When this limit is reached no more FFmpeg instances will be spawned until the running instances finish their work.
+
+***
+### Docker Service Configuration
+Setting _any of these to true_ requires that Docker Engine is installed and setup on the host system!
+
+#### SERVICE_ENABLE_POSTGRES - Default: `true`
+Whether to use Thea's [[Docker integration|Docker-Integration]] to pull, create and manage a Docker container running Postgres for Thea's persistent data storage.
+
+If you wish to provide your _own Postgres database_, refer to the [above section](#How-to-Configure-Your-Installation).
+
+#### SERVICE_ENABLE_PG_ADMIN - Default: `false`
+Whether to use Thea's [[Docker integration|Docker-Integration]] to pull, create and manage a Docker container running PgAdmin to allow for inspection, debugging and manual data management. Most useful when using the Thea-managed Postgres instance.
+
+#### SERVICE_ENABLE_UI - Default: `false`
+Currently a NO-OP.
+
+***
+### Database Configuration
+**Note:** The following configuration is used when connecting to the database, but it's _also_ used when Thea creates a database when using the Thea-managed embedded database (which is the default behavior).
+Therefore, the HOST, PORT and NAME for the DB can be left to their defaults unless you're providing your own Postgres instance. [Confused?](#How-to-Configure-Your-Installation).
+
+#### DB_USERNAME - Default: `REQUIRED!`
+The username to use when connecting to, or creating, the Thea database.
+
+#### DB_PASSWORD - Default: `REQUIRED!`
+The password to use when connecting to, or creating, the Thea database.
+
+#### DB_HOST - Default: `0.0.0.0`
+The host address that Thea will use when connecting to, or creating, the database.
+
+#### DB_PORT - Default: `5432`
+The host port that Thea will use when connecting to, or creating, the database.
+
+#### DB_NAME - Default: `THEA_DB`
+The DB name that Thea will use when connecting to, or creating, the database.
+
+***
