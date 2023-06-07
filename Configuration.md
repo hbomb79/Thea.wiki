@@ -1,14 +1,5 @@
 Thea is a relatively complicated piece of software, and due to it's infancy, it's needs some manual configuration before it will run correctly. This page aims to cover all the configs that _can_ be set, as well as clearly define which of them you _must_ set.
 
-In essence, Thea can be configured to customize:
-* Where to look for ingestable media
-* Your OMDB API key ([generate one here](https://www.omdbapi.com/apikey.aspx))
-* What format we want to output media to (this may be going away soon)
-* Where the ffmpeg & ffprobe commands are, and how often to poll for
-* What Docker services to spawn and manage, if any
-* The DB settings (more on that below)
-* Logging level
-
 Thea accepts configuration in two ways: A YAML file located in `$HOME/.config/thea/config.yaml`, and environment variables. For this wiki, a reference .YAML file is used to document the config options, including which are optional, and their corresponding environment variable.
 
 However, it's worth noting that Thea does **not require a YAML configuration file at all**, however you're free to use one for convenience.
