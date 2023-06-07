@@ -17,7 +17,7 @@ Thea uses Docker to create [[fully managed services|Docker-Integration]], mainly
 In order to use the Svelte web UI, you'll need to manually build/run it using `npm`, so you'll need to install [grab Node.JS](https://nodejs.org/en/download).
 
 
-## Building and Running the Server
+## Building the Server
 You'll be happy to hear that building Thea is super simple, so you're done with the hard part. Simply:
 1. Clone the git repository in to `$GOPATH/src` (e.g. `$HOME/go/src/Thea`)
 1. CD in to the repository and run `go install`. This builds Thea, and places the executable in the location specified by the `GOBIN` environment variable (which will be `$GOPATH/bin` by default).
