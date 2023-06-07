@@ -9,4 +9,6 @@ This wiki aims to cover some key concepts of Thea, so that you can fully make us
 1. [[Creating your Thea configuration|Configuration]]
 1. [[Building Thea|Building-and-Running]]
 1. [[Understanding Thea|Thea-Pipeline]]
+1. [[How Thea Communicates Problems|Trouble-Management]]
+1. [[Proving Dummy Testing Data|Testing-Thea]]
 
