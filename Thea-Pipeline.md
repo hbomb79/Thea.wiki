@@ -15,5 +15,6 @@ TODO, link to [[profiles|Transcoding-Profiles]]
 #### Stage 5: Committing to Database
 
 ### Next Steps...
-
-If you haven't already read about how to [[provide dummy testing data|Testing-Thea]], then I'd highly encourage doing so!
+- Learn how to [[provide dummy testing data|Testing-Thea]]
+- Discover how Thea [[reports problems to it's users|Trouble-Management]]
+- [[Build and run Thea|Building-and-Running]]
