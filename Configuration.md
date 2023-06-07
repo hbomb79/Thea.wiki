@@ -7,6 +7,7 @@ In essence, Thea can be configured to customize:
 * Where the ffmpeg & ffprobe commands are, and how often to poll for
 * What Docker services to spawn and manage, if any
 * The DB settings (more on that below)
+* Logging level
 
 Thea accepts configuration in two ways: A YAML file located in `$HOME/.config/thea/config.yaml`, and environment variables. For this wiki, a reference .YAML file is used to document the config options, including which are optional, and their corresponding environment variable.
 
@@ -43,6 +44,11 @@ If you want to use your own PostgreSQL instance - which is not recommended - the
 If you've done the above correctly, Thea will successfully connect and authenticate with your database and promptly create/migrate the DB schema.
 
 > Much like the above, this section has opted to specify the environment variable names, but you can set all this using the associated keys in your YAML config.
+
+### Setting a custom logging level
+If you need to debug a problem in Thea - or the stdout output is a bit too noisy - changing the logging level used by Thea is often a good idea. You can provide the THEA_LOG_LEVEL environment variable (one of `verbose|debug|info|important|warning|error`, default `info`).
+
+> **Note:** Unlike all other environment variables documented on this page, `THEA_LOG_LEVEL` **cannot be set in the YAML config file!**
 
 ***
 
