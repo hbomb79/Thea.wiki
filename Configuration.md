@@ -12,8 +12,42 @@ Thea accepts configuration in two ways: A YAML file located in `$HOME/.config/th
 
 However, it's worth noting that Thea does **not require a YAML configuration file at all**, however you're free to use one for convenience.
 
+## How to Configure Your Installation
+Thea has reasonable defaults for most of the configuration specified above. If you're sticking to the standard installation, including allowing Thea to self-manage it's Postgres instance via the Docker Engine, you'll only need to specify a handful of the values:
+ - `OMDB_API_KEY`: [Generate one here](https://www.omdbapi.com/apikey.aspx)
+ - `FORMAT_IMPORT_PATH`: Absolute path to where Thea should look for your files
+ - `FORMAT_DEFAULT_OUTPUT_DIR`: The default output directory for your transcoded media
+ - `DB_USERNAME`: The username Thea will use when _creating your database_, and for subsequent connections. The value isn't important, but you must provide one.
+ - `DB_PASSWORD`: The password Thea will use when _creating your database_, and for subsequent connections. The value isn't important, but you must provide one.
+
+The above list is for the environment variables, but if you prefer, this YAML file can be filled out and saved to `$HOME/.config/thea/config.yaml` instead:
+
+```yaml
+omdb_api_key: "mykey"
+
+formatter:
+  import_path: "dir_to_ingest_from"
+  default_output_dir: "dir_to_output_to"
+
+database:
+  username: "foo"
+  password: "bar"
+```
+
+### Providing Your Own PostgreSQL
+If you want to use your own PostgreSQL instance - which is not recommended - then doing so is easy and the configuration instructions are essentially the same _except_:
+- Set the `SERVICES_ENABLE_POSTGRES` environment variable to `false`
+- Create a user for Thea to use in your DB, and set the `DB_USERNAME` and `DB_PASSWORD` environment variables accordingly
+- Provide override values for `DB_NAME`, `DB_HOST` and `DB_PORT` as requires
+
+If you've done the above correctly, Thea will successfully connect and authenticate with your database and promptly create/migrate the DB schema.
+
+> Much like the above, this section has opted to specify the environment variable names, but you can set all this using the associated keys in your YAML config.
+
+***
+
 # Reference YAML File
-Each option is documented below, along with it's corresponding environment variable.
+ALL config options are documented below, along with the corresponding environment variable for each.
 You can change the config from it's default by either providing an alternative value in your YAML config file, or by setting the corresponding environment (which override any values in the YAML file).
 
 For each configuration marked `# Optional`, the value provided is the **default** that Thea will use if a value is not expressly provided.
@@ -21,8 +55,6 @@ For each configuration marked `# Optional`, the value provided is the **default*
 For each configuration marked `# REQUIRED`, a value MUST be provided - else Thea will refuse to start.
 
 Required configuration values can be provided using the YAML file, or the corresponding environment variable, it does not matter which, as long as they are provided somehow.
-
-> Don't worry, the next section will explain how to configure your installation, and all the values are documented towards the end of this page.
 
 ```yaml
 #
@@ -81,38 +113,6 @@ docker_services:
   #
   enable_frontend: false # Optional
 ```
-
-## How to Configure Your Installation
-Thea has reasonable defaults for most of the configuration specified above. If you're sticking to the standard installation, including allowing Thea to self-manage it's Postgres instance via the Docker Engine, you'll only need to specify a handful of the values:
- - `OMDB_API_KEY`: [Generate one here](https://www.omdbapi.com/apikey.aspx)
- - `FORMAT_IMPORT_PATH`: Absolute path to where Thea should look for your files
- - `FORMAT_DEFAULT_OUTPUT_DIR`: The default output directory for your transcoded media
- - `DB_USERNAME`: The username Thea will use when _creating your database_, and for subsequent connections. The value isn't important, but you must provide one.
- - `DB_PASSWORD`: The password Thea will use when _creating your database_, and for subsequent connections. The value isn't important, but you must provide one.
-
-The above list is for the environment variables, but if you prefer, this YAML file can be filled out and saved to `$HOME/.config/thea/config.yaml` instead:
-
-```yaml
-omdb_api_key: "mykey"
-
-formatter:
-  import_path: "dir_to_ingest_from"
-  default_output_dir: "dir_to_output_to"
-
-database:
-  username: "foo"
-  password: "bar"
-```
-
-### Providing Your Own PostgreSQL
-If you want to use your own PostgreSQL instance - which is not recommended - then doing so is easy and the configuration instructions are essentially the same _except_:
-- Set the `SERVICES_ENABLE_POSTGRES` environment variable to `false`
-- Create a user for Thea to use in your DB, and set the `DB_USERNAME` and `DB_PASSWORD` environment variables accordingly
-- Provide override values for `DB_NAME`, `DB_HOST` and `DB_PORT` as requires
-
-If you've done the above correctly, Thea will successfully connect and authenticate with your database and promptly create/migrate the DB schema.
-
-> Much like the above, this section has opted to specify the environment variable names, but you can set all this using the associated keys in your YAML config.
 
 ## Config Value Index
 Below is a brief documentation of each of the environment variables. You can of course set these via the YAML file by matching the environment variable name to the comment above the associated YAML field.
