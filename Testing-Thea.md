@@ -15,7 +15,7 @@ Next, I suggest grabbing a demo .mkv file from the internet, and plopping that i
  1. Find a match in OMDB/IMDB
  1. Begin transcoding (and then fail if the content is not a REAL mkv)
 
-## Whats Next...
+## Next Steps...
 - Learn about how [[Thea communicates problems to it's users|Trouble-Management]]
 - Get to know how Thea [[processes your items|Thea-Pipeline]]
 - Discover all the ways [[you can configure Thea|Configuration#reference-yaml-file]]
