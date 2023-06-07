@@ -13,3 +13,7 @@ Note: Any of these steps can encounter problems, which will result in Thea [[rai
 TODO, link to [[profiles|Transcoding-Profiles]]
 
 #### Stage 5: Committing to Database
+
+### Next Steps...
+
+If you haven't already read about how to [[provide dummy testing data|Testing-Thea]], then I'd highly encourage doing so!
