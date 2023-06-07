@@ -5,12 +5,14 @@ Thea accepts configuration in two ways: A YAML file located in `$HOME/.config/th
 However, it's worth noting that Thea does **not require a YAML configuration file at all**, however you're free to use one for convenience.
 
 ## How to Configure Your Installation
-Thea has reasonable defaults for most of the configuration specified above. If you're sticking to the standard installation, including allowing Thea to self-manage it's Postgres instance via the Docker Engine, you'll only need to specify a handful of the values:
+Thea has reasonable defaults for most of it's configuration. If you're sticking to the standard installation, including allowing Thea to self-manage it's Postgres instance via the Docker Engine, you'll only need to specify a handful of the values:
  - `OMDB_API_KEY`: [Generate one here](https://www.omdbapi.com/apikey.aspx)
  - `FORMAT_IMPORT_PATH`: Absolute path to where Thea should look for your files
  - `FORMAT_DEFAULT_OUTPUT_DIR`: The default output directory for your transcoded media
  - `DB_USERNAME`: The username Thea will use when _creating your database_, and for subsequent connections. The value isn't important, but you must provide one.
  - `DB_PASSWORD`: The password Thea will use when _creating your database_, and for subsequent connections. The value isn't important, but you must provide one.
+
+> See [Config Value Index](#config-value-index) for a list of all environment variables you can specify
 
 The above list is for the environment variables, but if you prefer, this YAML file can be filled out and saved to `$HOME/.config/thea/config.yaml` instead:
 
@@ -26,11 +28,13 @@ database:
   password: "bar"
 ```
 
+> See the [reference YAML file](#reference-yaml-file) to see a complete YAML file
+
 ### Providing Your Own PostgreSQL
 If you want to use your own PostgreSQL instance - which is not recommended - then doing so is easy and the configuration instructions are essentially the same _except_:
 - Set the `SERVICES_ENABLE_POSTGRES` environment variable to `false`
 - Create a user for Thea to use in your DB, and set the `DB_USERNAME` and `DB_PASSWORD` environment variables accordingly
-- Provide override values for `DB_NAME`, `DB_HOST` and `DB_PORT` as requires
+- Provide override values for `DB_NAME`, `DB_HOST` and `DB_PORT` as required
 
 If you've done the above correctly, Thea will successfully connect and authenticate with your database and promptly create/migrate the DB schema.
 
