@@ -125,7 +125,7 @@ Below is a brief documentation of each of the environment variables. You can of 
 |--------------|----------|-------------|
 |CONFIG_DIR|`$HOME/.config/thea/`|This path is relative to the users $HOME directory and is used by Thea to store any relevant configuration (mainly created profiles and targets). Files will be created in this directory and it's intended to be persistent storage.|
 |CACHE_DIR|`$HOME/.cache/thea/`|This path is relative to the users $HOME directory and is used by Thea to store cache information. This is not intended to be permanent and the program will gracefully handle data loss in this directory.|
-|OMDB_API_KEY|NO|The OMDB API key to use when querying OMDB for information about a file being imported.|
+|OMDB_API_KEY|**NO**|The OMDB API key to use when querying OMDB for information about a file being imported.|
 |HOST_ADDR|`0.0.0.0`|The address to host the data server on; this is used by clients (web front end, CLI, scripts) to access data from Thea via the provided HTTP endpoints and websocket commands.|
 |HOST_PORT|`8080`|The port to host the data server on; similar to "Host Address" above.|
 
@@ -134,8 +134,8 @@ Below is a brief documentation of each of the environment variables. You can of 
 
 | ENV VAR NAME | Default? | Description |
 |--------------|----------|-------------|
-|FORMAT_IMPORT_PATH|N|The path to scrape for new files to import. This path is checked frequently (based on "Import Polling Frequency") for new files.|
-|FORMAT_DEFAULT_OUTPUT_DIR|N|This path is used by Thea if the [[profile\|Transcoding-Profiles]] used to transcode a file has no output set, OR it's invalid. Additionally, targets can use this path to compose their own output paths - this value is considered to be the desired output directory and targets may (and should) use this path as the base of their composed output paths.|
+|FORMAT_IMPORT_PATH|**NO**|The path to scrape for new files to import. This path is checked frequently (based on "Import Polling Frequency") for new files.|
+|FORMAT_DEFAULT_OUTPUT_DIR|**NO**|This path is used by Thea if the [[profile\|Transcoding-Profiles]] used to transcode a file has no output set, OR it's invalid. Additionally, targets can use this path to compose their own output paths - this value is considered to be the desired output directory and targets may (and should) use this path as the base of their composed output paths.|
 |FORMAT_TARGET_FORMAT|`mp4`|The default format to use when transcoding files via FFmpeg if the [[profile|Transcoding-Profiles]] does not specify|
 |FORMAT_FFMPEG_BINARY_PATH|`/usr/bin/ffmpeg`|The location to look for the FFmpeg executable binary.|
 |FORMAT_FFPROBE_BINARY_PATH|`/usr/bin/ffprobe`|The location to look for the FFprobe executable binary.|
