@@ -179,3 +179,8 @@ Therefore, the HOST, PORT and NAME for the DB can be left to their defaults unle
 
 
 ***
+
+### Next Steps
+ - Learn about [[building and running Thea|Building-and-Running]]
+ - Get to know [[Thea's pipeline|Thea-Pipeline]]
+ - Discover how Thea [[reports problems to it's users|Trouble-Management]]
