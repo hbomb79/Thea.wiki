@@ -6,8 +6,7 @@ Thea is a no-compromises solution to home media management, specializing in the 
 
 This wiki aims to cover some key concepts of Thea, so that you can fully make use of Thea's flexibility and automation.. I'd suggest you follow the below links in order:
 
-1. [[Installation of system pre-requisites|Installation-and-Pre-requisites]]
-1. [[Configuring Thea|Configuration]]
+1. [[Creating your Thea configuration|Configuration]]
 1. [[Building Thea|Building-and-Running]]
 1. [[Understanding Thea|Thea-Pipeline]]
 
