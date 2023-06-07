@@ -10,5 +10,6 @@ Note: Any of these steps can encounter problems, which will result in Thea [[rai
 #### Stage 3: OMDB Integration
 
 #### Stage 4: FFmpeg Transcoding
+TODO, link to [[profiles|Transcoding-Profiles]]
 
 #### Stage 5: Committing to Database
