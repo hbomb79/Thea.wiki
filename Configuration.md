@@ -53,7 +53,7 @@ If you need to configure some of the more advanced aspects of Thea, then read on
 
 ***
 
-# Reference YAML File
+## Reference YAML File
 ALL config options are documented below, along with the corresponding environment variable for each.
 You can change the config from it's default by either providing an alternative value in your YAML config file, or by setting the corresponding environment (which override any values in the YAML file).
 
@@ -181,7 +181,7 @@ Therefore, the HOST, PORT and NAME for the DB can be left to their defaults unle
 
 ***
 
-### Next Steps
+## Next Steps
  - Learn about [[building and running Thea|Building-and-Running]]
  - Get to know [[Thea's pipeline|Thea-Pipeline]]
  - Discover how Thea [[reports problems to it's users|Trouble-Management]]
