@@ -4,7 +4,9 @@
 
 Thea is a no-compromises solution to home media management, specializing in the ingestion and transcoding of media to multiple output formats/resolutions/etc.
 
-This wiki aims to cover some key concepts of Thea, so that you can fully make use of Thea's flexibility and automation.. I'd suggest you follow the below links in order:
+This wiki aims to cover some key concepts of Thea, so that you can fully make use of Thea's flexibility and automation.. I'd suggest you follow the below links in order.
+
+> Alternatively, you can use the 'Whats next' headers in each page to take a flexible yet guided tour of the wiki.
 
 1. [[Creating your Thea configuration|Configuration]]
 1. [[Building Thea|Building-and-Running]]
