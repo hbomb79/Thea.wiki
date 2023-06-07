@@ -57,67 +57,67 @@ For each configuration marked `# REQUIRED`, a value MUST be provided - else Thea
 Required configuration values can be provided using the YAML file, or the corresponding environment variable, it does not matter which, as long as they are provided somehow.
 
 ```yaml
-#
+# OMDB_API_KEY
 omdb_api_key: "mykey" # REQUIRED, see note above for generation.
 
-#
+# CONFIG_DIR
 config_dir: "$HOME/.config/thea/" # Optional
 
-#
+# CACHE_DIR
 cache_dir: "$HOME/.cache/thea/" # Optional
 
 
 formatter:
-  #
+  # FORMAT_IMPORT_PATH
   import_path: "dir_to_ingest_from" # REQUIRED
-  #
+  # FORMAT_DEFAULT_OUTPUT_DIR
   default_output_dir: "dir_to_output_to" # REQUIRED
 
-  #
+  # FORMAT_TARGET_FORMAT
   target_format: "mp4" # Optional
-  #
+  # FORMAT_FFMPEG_BINARY_PATH
   ffmpeg_binary: "/usr/bin/ffmpeg" # Optional
-  #
+  # FORMAT_FFPROBE_BINARY_PATH
   ffprobe_binary: "/usr/bin/ffprobe" # Optional
-  #
+  # FORMAT_IMPORT_POLLING_DELAY
   import_polling_delay: 3600 # Optional
 
 
 concurrency:
-  #
+  # CONCURRENCY_TITLE_THREADS
   title_threads: 1 # Optional
-  #
+  # CONCURRENCY_OMDB_THREADS
   omdb_threads: 1 # Optional
-  #
-  ffmpeg_threads: 1 # Optional
+  # CONCURRENCY_FFMPEG_THREADS
+  ffmpeg_threads: 8 # Optional
 
 
 database:
-  #
+  # DB_USERNAME
   username: "foo" # REQUIRED
-  #
+  # DB_PASSWORD
   password: "bar" # REQUIRED
 
-  #
+  # DB_NAME
   name: "THEA_DB" # Optional
-  #
+  # DB_HOST
   host: "0.0.0.0" # Optional
-  #
+  # DB_PORT
   port: "5432" # Optional
 
 docker_services:
-  #
+  # SERVICE_ENABLE_POSTGRES
   enable_postgres: true # Optional
-  #
+  # SERVICE_ENABLE_PG_ADMIN
   enable_pg_admin: false # Optional
-  #
+  # SERVICE_ENABLE_UI
   enable_frontend: false # Optional
 ```
 
+***
+
 ## Config Value Index
 Below is a brief documentation of each of the environment variables. You can of course set these via the YAML file by matching the environment variable name to the comment above the associated YAML field.
-
-***
 
 ### Basic Configuration
 ##### CONFIG_DIR - Default: `$HOME/.config/thea/`
