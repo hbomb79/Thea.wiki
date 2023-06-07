@@ -25,13 +25,14 @@ You'll be happy to hear that building Thea is super simple, so you're done with 
 1. CD in to the repository and run `go install`. This builds Thea, and places the executable in the location specified by the `GOBIN` environment variable (which will be `$GOPATH/bin` by default).
 1. You're now ready to launch Thea, and assuming you've correctly configured your system `PATH`, a `Thea` executable should be available. 
 1. Run Thea!
-  - You can follow [[these instructions|Configuration##setting-a-custom-logging-level]] to customize logging.
 
 Unless you have explicitly disabled all of the [[Docker services|Docker-Integration]], then Thea will take a moment to start up for the first time.
 
-> If you're struggling with `go install` (e.g. the `Thea` executable cannot be found), you can fallback to using `go build` or `go run` instead.
+> You can follow [[these instructions|Configuration##setting-a-custom-logging-level]] to customize logging.
 
 To **stop** Thea, simply use `CTRL+C` to start a coordinated shutdown. Ensure Thea has fully started up before using this though, as Thea doesn't listen for the `CTRL+C` signal until startup has completed (meaning premature usage will kill Thea, and leave it in an unclean state).
+
+> If you're struggling with `go install` (e.g. the `Thea` executable cannot be found), you can fallback to using `go build` or `go run` instead.
 
 ## Serving the Web UI
 This one is really simple!
