@@ -52,6 +52,16 @@ If you need to debug a problem in Thea - or the stdout output is a bit too noisy
 
 ***
 
+### Next Steps
+For most installations, configuring as per the above is enough. If you're still setting up Thea, then you can likely move on to another page.
+ - Learn about [[building and running Thea|Building-and-Running]]
+ - Get to know [[Thea's pipeline|Thea-Pipeline]]
+ - Discover how Thea [[reports problems to it's users|Trouble-Management]]
+
+If you need to configure some of the more advanced aspects of Thea, then read on.
+
+***
+
 # Reference YAML File
 ALL config options are documented below, along with the corresponding environment variable for each.
 You can change the config from it's default by either providing an alternative value in your YAML config file, or by setting the corresponding environment (which override any values in the YAML file).
