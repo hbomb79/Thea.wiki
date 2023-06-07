@@ -36,3 +36,6 @@ This one is really simple!
 1. CD in to the `website/` directory of your Thea clone
 1. Run `npm install` to grab all the dependencies you need
 1. Finally, run `npm run dev` to start the server
+
+## Next Steps...
+If you haven't already read [[Understanding Thea|Understanding Thea]], then I'd highly encourage doing so!
