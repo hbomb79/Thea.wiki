@@ -1,5 +1,5 @@
 ## Providing Dummy Data
-For testing, I find it most useful to just provide some 'dummy data' for Thea to chew on. Simply providing some plain text files named as if they were movies inside of the speicfic `import_path` will be enough to tricky Thea in to processing them... Of course you won't get very far, and Thea will throw a "Trouble" at you very quickly.
+For testing, I find it most useful to just provide some 'dummy data' for Thea to chew on. Simply providing some plain text files named as if they were movies inside of the [[import path|Configuration#Format-Config]] will be enough to trick Thea in to ingesting them... Of course you won't get very far, and Thea will throw a [[trouble|Trouble-Management]] at you fairly soon.
 
 **Some example names for your empty files**
 - WandaVision.S01E03.iNTERNAL.HDR.2160p.WEB.h265-KOGi.mkv (_This item will raise a trouble at the OMDB step as it finds multiple matches_)
