@@ -120,83 +120,56 @@ docker_services:
 Below is a brief documentation of each of the environment variables. You can of course set these via the YAML file by matching the environment variable name to the comment above the associated YAML field.
 
 ### Basic Configuration
-##### CONFIG_DIR - Default: `$HOME/.config/thea/`
-This path is relative to the users $HOME directory and is used by Thea to store any relevant configuration (mainly created profiles and targets). Files will be created in this directory and it's intended to be persistent storage.
 
-#### CACHE_DIR - Default: `$HOME/.cache/thea/`
-This path is relative to the users $HOME directory and is used by Thea to store cache information. This is not intended to be permanent and the program will gracefully handle data loss in this directory.
+| ENV VAR NAME | Default? | Description |
+|--------------|----------|-------------|
+|CONFIG_DIR|`$HOME/.config/thea/`|This path is relative to the users $HOME directory and is used by Thea to store any relevant configuration (mainly created profiles and targets). Files will be created in this directory and it's intended to be persistent storage.|
+|CACHE_DIR|`$HOME/.cache/thea/`|This path is relative to the users $HOME directory and is used by Thea to store cache information. This is not intended to be permanent and the program will gracefully handle data loss in this directory.|
+|OMDB_API_KEY|NO|The OMDB API key to use when querying OMDB for information about a file being imported.|
+|HOST_ADDR|`0.0.0.0`|The address to host the data server on; this is used by clients (web front end, CLI, scripts) to access data from Thea via the provided HTTP endpoints and websocket commands.|
+|HOST_PORT|`8080`|The port to host the data server on; similar to "Host Address" above.|
 
-#### OMBD_API_KEY - Default: **Required!**
-The OMDB API key to use when querying OMDB for information about a file being imported.
 
-#### HOST_ADDR - Default: `0.0.0.0`
-The address to host the data server on; this is used by clients (web front end, CLI, scripts) to access data from Thea via the provided HTTP endpoints and websocket commands.
+### Format Config
 
-#### HOST_PORT - Default: `8080`
-The port to host the data server on; similar to "Host Address" above.
+| ENV VAR NAME | Default? | Description |
+|--------------|----------|-------------|
+|FORMAT_IMPORT_PATH|N|The path to scrape for new files to import. This path is checked frequently (based on "Import Polling Frequency") for new files.|
+|FORMAT_DEFAULT_OUTPUT_DIR|N|This path is used by Thea if the [[profile\|Transcoding-Profiles]] used to transcode a file has no output set, OR it's invalid. Additionally, targets can use this path to compose their own output paths - this value is considered to be the desired output directory and targets may (and should) use this path as the base of their composed output paths.|
+|FORMAT_TARGET_FORMAT|`mp4`|The default format to use when transcoding files via FFmpeg if the [[profile|Transcoding-Profiles]] does not specify|
+|FORMAT_FFMPEG_BINARY_PATH|`/usr/bin/ffmpeg`|The location to look for the FFmpeg executable binary.|
+|FORMAT_FFPROBE_BINARY_PATH|`/usr/bin/ffprobe`|The location to look for the FFprobe executable binary.|
+|FORMAT_IMPORT_POLLING_DELAY|`3600`|The amount of time (in seconds) between each poll of the import directory.|
 
-#### FORMAT_IMPORT_PATH - Default: **Required!**
-The path to scrape for new files to import. This path is checked frequently (based on "Import Polling Frequency") for new files.
 
-#### FORMAT_DEFAULT_OUTPUT_DIR - Default: **Required!**
-This path is used by Thea if the [[profile|Transcoding-Profiles]] used to transcode a file has no output set, OR it's invalid. Additionally, targets can use this path to compose their own output paths - this value is considered to be the desired output directory and targets may (and should) use this path as the base of their composed output paths.
-
-#### FORMAT_TARGET_FORMAT - Default: `mp4`
-The default format to use when transcoding files via FFmpeg if the [[profile|Transcoding-Profiles]] does not specify
-
-#### FORMAT_FFMPEG_BINARY_PATH - Default: `/usr/bin/ffmpeg`
-The location to look for the FFmpeg executable binary.
-
-#### FORMAT_FFPROBE_BINARY_PATH - Default: `/usr/bin/ffprobe`
-The location to look for the FFprobe executable binary.
-
-#### FORMAT_IMPORT_POLLING_DELAY - Default: `3600`
-The amount of time (in seconds) between each poll of the import directory.
-
-***
 ### Concurreny Configuration
-#### CONCURRENCY_TITLE_THREADS - Default: `1`
-The amount of go-threads assigned to processing the title information of newly found files. This is stage 2 of the pipeline.
+| ENV VAR NAME | Default? | Description |
+|--------------|----------|-------------|
+|CONCURRENCY_TITLE_THREADS|`1`|The amount of go-threads assigned to processing the title information of newly found files. This is stage 2 of the pipeline.|
+|CONCURRENCY_OMDB_THREADS|`1`|The amount of workers assigned to querying OMDB for information. This is stage 3 of the pipeline.|
+|CONCURRENCY_FFMPEG_THREADS|`8`|The maximum amount of _system_ threads that can be used by FFmpeg execution. This thread count will be observed by Thea, and will not be exceeded when starting `ffmpeg` commands. This is managed automatically via the `-threads` flag to ffmpeg. When this limit is reached no more FFmpeg instances will be spawned until the running instances finish their work.|
 
-#### CONCURRENCY_OMDB_THREADS - Default: `1`
-The amount of workers assigned to querying OMDB for information. This is stage 3 of the pipeline.
 
-#### CONCURRENCY_FFMPEG_THREADS - Default: `8`
-The maximum amount of _system_ threads that can be used by FFmpeg execution. This thread count will be observed by Thea, and will not be exceeded when starting `ffmpeg` commands. This is managed automatically via the `-threads` flag to ffmpeg. When this limit is reached no more FFmpeg instances will be spawned until the running instances finish their work.
-
-***
 ### Docker Service Configuration
 Setting _any of these to true_ requires that Docker Engine is installed and setup on the host system!
 
-#### SERVICE_ENABLE_POSTGRES - Default: `true`
-Whether to use Thea's [[Docker integration|Docker-Integration]] to pull, create and manage a Docker container running Postgres for Thea's persistent data storage.
+| ENV VAR NAME | Default? | Description |
+|--------------|----------|-------------|
+|SERVICE_ENABLE_POSTGRES|`true`|Whether to use Thea's [[Docker integration\|Docker-Integration]] to pull, create and manage a Docker container running Postgres for Thea's persistent data storage. If you wish to provide your _own Postgres database_, refer to the [above section](#How-to-Configure-Your-Installation).|
+|SERVICE_ENABLE_PG_ADMIN|`false`|Whether to use Thea's [[Docker integration\|Docker-Integration]] to pull, create and manage a Docker container running PgAdmin to allow for inspection, debugging and manual data management. Most useful when using the Thea-managed Postgres instance.|
+|SERVICE_ENABLE_UI|`false`|Currently a NO-OP.|
 
-If you wish to provide your _own Postgres database_, refer to the [above section](#How-to-Configure-Your-Installation).
-
-#### SERVICE_ENABLE_PG_ADMIN - Default: `false`
-Whether to use Thea's [[Docker integration|Docker-Integration]] to pull, create and manage a Docker container running PgAdmin to allow for inspection, debugging and manual data management. Most useful when using the Thea-managed Postgres instance.
-
-#### SERVICE_ENABLE_UI - Default: `false`
-Currently a NO-OP.
-
-***
 ### Database Configuration
 **Note:** The following configuration is used when connecting to the database, but it's _also_ used when Thea creates a database when using the Thea-managed embedded database (which is the default behavior).
-Therefore, the HOST, PORT and NAME for the DB can be left to their defaults unless you're providing your own Postgres instance. [Confused?](#How-to-Configure-Your-Installation).
+Therefore, the HOST, PORT and NAME for the DB can be left to their defaults unless you're [providing your own Postgres instance](#providing-your-own-postgresql).
 
-#### DB_USERNAME - Default: `REQUIRED!`
-The username to use when connecting to, or creating, the Thea database.
+| ENV VAR NAME | Default? | Description |
+|--------------|----------|-------------|
+|DB_USERNAME|**NO**|The username Thea will use to create (if using [[Docker integration to run DB\|Docker-Integration]]), or connect to, the PostgreSQL instance|
+|DB_PASSWORD|**NO**|The password Thea will use to create (if using [[Docker integration to run DB\|Docker-Integration]]), or connect to, the PostgreSQL instance|
+|DB_HOST|`0.0.0.0`|The host address Thea will use when serving (if using [[Docker integration to run DB\|Docker-Integration]]), or connecting to, the PostgreSQL instance|
+|DB_PORT|`5432`|The port Thea will use when serving (if using [[Docker integration to run DB\|Docker-Integration]]), or connecting to, the PostgreSQL instance|
+|DB_NAME|`THEA_DB`|The DB name Thea will use when creating (if using [[Docker integration to run DB\|Docker-Integration]]), or connecting to, the PostgreSQL instance|
 
-#### DB_PASSWORD - Default: `REQUIRED!`
-The password to use when connecting to, or creating, the Thea database.
-
-#### DB_HOST - Default: `0.0.0.0`
-The host address that Thea will use when connecting to, or creating, the database.
-
-#### DB_PORT - Default: `5432`
-The host port that Thea will use when connecting to, or creating, the database.
-
-#### DB_NAME - Default: `THEA_DB`
-The DB name that Thea will use when connecting to, or creating, the database.
 
 ***
