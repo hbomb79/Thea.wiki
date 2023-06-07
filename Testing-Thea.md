@@ -9,8 +9,13 @@ To get a feel for the UI, the above is all you really need to do... However if y
 
 To create a profile, open the web UI and go to the Settings page. From there, create a profile and name it whatever you like. You can leave the rest of the settings as they are (NOTE: it's possible that profile creation is very broken).
 
-Next, I suggest grabbing a demo .mkv file from the internet, and plopping that in there. Provide it with a name such as `"1917.2019.iNTERNAL.RERiP.HDR10Plus.2160p.UHD.BluRay.x265.JustWatch.mkv"` (a.k.a a typical name from a torrent site) and watch Thea:
+Next, I suggest grabbing a demo .mkv file from the internet, and plopping that in there. Provide it with a name such as `"1917.2019.iNTERNAL.RERiP.HDR10Plus.2160p.UHD.BluRay.x265.JustWatch.mkv"` (a.k.a a typical name from a torrent site) and watch Thea move your item through it's [[pipeline|Thea-pipline]]:
  1. Ingest the file
  1. Parse the relevant information out of the title
  1. Find a match in OMDB/IMDB
  1. Begin transcoding (and then fail if the content is not a REAL mkv)
+
+## Whats Next...
+- Learn about how [[Thea communicates problems to it's users|Trouble-Management]]
+- Get to know how Thea [[processes your items|Thea-Pipeline]]
+- Discover all the ways [[you can configure Thea|Configuration#reference-yaml-file]]
