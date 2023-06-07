@@ -12,3 +12,9 @@ This wiki aims to cover some key concepts of Thea, so that you can fully make us
 1. [[How Thea Communicates Problems|Trouble-Management]]
 1. [[Proving Dummy Testing Data|Testing-Thea]]
 
+
+#### Known Issues
+There are a _lot_ of rough edges here, so expect to run in to a lot of trouble.
+
+If you find something, please check it's not already documented in [[Troubleshooting|Troubleshooting]]. If not, feel free to log an issue.
+
