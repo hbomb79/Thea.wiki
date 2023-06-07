@@ -24,10 +24,10 @@ You'll be happy to hear that building Thea is super simple, so you're done with 
 1. Clone the git repository in to `$GOPATH/src` (e.g. `$HOME/go/src/Thea`)
 1. CD in to the repository and run `go install`. This builds Thea, and places the executable in the location specified by the `GOBIN` environment variable (which will be `$GOPATH/bin` by default).
 1. You're now ready to launch Thea, and assuming you've correctly configured your system `PATH`, a `Thea` executable should be available. 
+1. Run Thea!
+  - You can follow [[these instructions|Configuration##setting-a-custom-logging-level]] to customize logging.
 
-You should see some logging printed to the screen, including pulling docker images (unless you have explicitly disabled all of the [[Docker services|Docker-Integration]]).
-
-You can run `Thea` with a customized logging level by providing the [[`THEA_LOG_LEVEL` environment variable|Configuration#customizing-logging-level]].
+Unless you have explicitly disabled all of the [[Docker services|Docker-Integration]], then Thea will take a moment to start up for the first time.
 
 > If you're struggling with `go install` (e.g. the `Thea` executable cannot be found), you can fallback to using `go build` or `go run` instead.
 
