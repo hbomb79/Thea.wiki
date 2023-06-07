@@ -45,4 +45,6 @@ This one is really simple!
 This will launch a web server on `0.0.0.0:5000`. The HOST and PORT can be overriden using the `WS_HOST` and `WS_POST` environment variables.
 
 ## Next Steps...
-If you haven't already read [[Understanding Thea|Thea-Pipeline]], then I'd highly encourage doing so!
+- Learn about how Thea [[processes your items|Thea-Pipeline]]
+- Discover how Thea [[communicates problems to it's users|Trouble-Management]]
+- Explore [[all the ways you can configure Thea|Configuration#reference-yaml-file]]
